@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Libro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+<div th:replace="~{fragments/nav :: navbar}"></div>
+
+<div class="max-w-lg mx-auto mt-10 p-6 bg-white border border-gray-200 rounded-lg shadow-sm">
+    <h2 class="text-2xl font-bold mb-6 text-gray-900"
+        th:text="${libro.id == null ? 'Registrar Libro' : 'Editar Libro'}">Registrar Libro</h2>
+
+    <form th:action="@{/libros/guardar}" th:object="${libro}" method="post">
+
+        <input type="hidden" th:field="*{id}" />
+
+        <!-- 1. Título -->
+        <div class="relative z-0 w-full mb-5 group">
+            <input type="text" th:field="*{titulo}" id="titulo"
+                   pattern="^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s.,:;()-]{2,100}$"
+                   title="Entre 2 y 100 caracteres (letras, números y signos básicos)."
+                   class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " required />
+            <label for="titulo" class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Título del libro</label>
+            <p class="text-xs text-red-600 mt-1" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></p>
+        </div>
+
+        <!-- 2. Autor (NUEVO) -->
+        <div class="relative z-0 w-full mb-5 group">
+            <input type="text" th:field="*{autor}" id="autor"
+                   pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s.]{3,80}$"
+                   title="Solo letras, espacios y puntos (Ej: Gabriel García Márquez)."
+                   class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " required />
+            <label for="autor" class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Autor</label>
+            <p class="text-xs text-red-600 mt-1" th:if="${#fields.hasErrors('autor')}" th:errors="*{autor}"></p>
+        </div>
+
+        <!-- 3. Editorial -->
+        <div class="relative z-0 w-full mb-5 group">
+            <input type="text" th:field="*{editorial}" id="editorial"
+                   pattern="^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s.&-]{2,60}$"
+                   title="Entre 2 y 60 caracteres alfanuméricos."
+                   class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " required />
+            <label for="editorial" class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Editorial</label>
+            <p class="text-xs text-red-600 mt-1" th:if="${#fields.hasErrors('editorial')}" th:errors="*{editorial}"></p>
+        </div>
+
+        <!-- 4. Género y 5. Páginas -->
+        <div class="grid md:grid-cols-2 md:gap-6">
+            <div class="relative z-0 w-full mb-5 group">
+                <input type="text" th:field="*{genero}" id="genero"
+                       pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s-]{3,40}$"
+                       title="Solo letras y espacios (Ej: Realismo mágico)."
+                       class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " required />
+                <label for="genero" class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Género (Ej. Drama)</label>
+                <p class="text-xs text-red-600 mt-1" th:if="${#fields.hasErrors('genero')}" th:errors="*{genero}"></p>
+            </div>
+
+            <div class="relative z-0 w-full mb-5 group">
+                <input type="text" th:field="*{numero_paginas}" id="numero_paginas"
+                       pattern="^[1-9][0-9]{0,3}$"
+                       title="Número entero positivo entre 1 y 9999 (sin ceros a la izquierda ni letras)."
+                       class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " required />
+                <label for="numero_paginas" class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Páginas</label>
+                <p class="text-xs text-red-600 mt-1" th:if="${#fields.hasErrors('numero_paginas')}" th:errors="*{numero_paginas}"></p>
+            </div>
+        </div>
+
+        <!-- 6. Año de publicación y 7. ISBN (NUEVOS) -->
+        <div class="grid md:grid-cols-2 md:gap-6">
+            <div class="relative z-0 w-full mb-5 group">
+                <input type="text" th:field="*{anio_publicacion}" id="anio_publicacion"
+                       pattern="^(1[0-9]{3}|20[0-2][0-9])$"
+                       title="Año de 4 dígitos entre 1000 y 2029 (Ej: 1967)."
+                       class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " required />
+                <label for="anio_publicacion" class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Año publicación (Ej. 1967)</label>
+                <p class="text-xs text-red-600 mt-1" th:if="${#fields.hasErrors('anio_publicacion')}" th:errors="*{anio_publicacion}"></p>
+            </div>
+
+            <div class="relative z-0 w-full mb-5 group">
+                <input type="text" th:field="*{isbn}" id="isbn"
+                       pattern="^(97[89]-?)?[0-9]{1,5}-?[0-9]{1,7}-?[0-9]{1,7}-?[0-9X]$"
+                       title="Código ISBN-10 o ISBN-13 (Ej: 978-84-376-0494-7 o 9788437604947)."
+                       class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " required />
+                <label for="isbn" class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">ISBN (Ej. 978-84-376-0494-7)</label>
+                <p class="text-xs text-red-600 mt-1" th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}"></p>
+            </div>
+        </div>
+
+        <div class="flex gap-2">
+            <button type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">Guardar Libro</button>
+            <a th:href="@{/libros}" class="text-gray-700 bg-gray-200 hover:bg-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

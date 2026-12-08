@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librería PUCE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-50 text-gray-900 flex flex-col min-h-screen">
+
+<!-- Reutilizar la NAV -->
+<div th:replace="~{fragments/nav :: navbar}"></div>
+
+<!-- Sección Principal (Hero) -->
+<main class="flex-grow">
+    <section class="bg-white border-b border-gray-200">
+        <div class="grid max-w-screen-xl px-4 py-12 mx-auto lg:gap-8 xl:gap-0 lg:py-20 lg:grid-cols-12 items-center">
+            <div class="mr-auto place-self-center lg:col-span-7">
+                    <span class="inline-flex items-center px-3 py-1 mb-4 text-xs font-semibold text-blue-800 bg-blue-100 rounded-full">
+                        Sistema de Gestión Bibliotecaria  PUCE
+                    </span>
+                <h1 class="max-w-2xl mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900">
+                    Administra tu catálogo de libros de forma ágil
+                </h1>
+                <p class="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl">
+                    Plataforma web para el registro, control y consulta de libros, editoriales, géneros literarios y autores conectada a PostgreSQL.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a th:href="@{/libros/formulario}" class="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-center text-white rounded-lg bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300">
+                        Registrar Nuevo Libro
+                        <svg class="w-5 h-5 ml-2 -mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                    </a>
+                    <a th:href="@{/libros}" class="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-center text-gray-900 border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-gray-100">
+                        Ver Catálogo
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 lg:mt-0 lg:col-span-5 flex justify-center">
+                <img th:src="@{/images/leer2.png}" alt="Ilustración de lectura" class="w-full max-w-sm rounded-xl drop-shadow-md">
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarjetas de Módulos del Sistema -->
+    <section class="max-w-screen-xl px-4 py-12 mx-auto">
+        <div class="text-center mb-10">
+            <h2 class="text-2xl font-bold text-gray-900 sm:text-3xl">Módulos Disponibles</h2>
+            <p class="mt-2 text-gray-500">Accede rápidamente a las funciones principales del sistema de librería</p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+            <!-- Tarjeta 1 -->
+            <div class="p-6 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition">
+                <div class="w-10 h-10 mb-4 flex items-center justify-center rounded-lg bg-blue-100 text-blue-700 font-bold text-lg">
+                    📚
+                </div>
+                <h3 class="mb-2 text-xl font-bold tracking-tight text-gray-900">Catálogo de Libros</h3>
+                <p class="mb-4 font-normal text-gray-600">
+                    Visualiza la lista completa de ejemplares registrados con su título, editorial, género y cantidad de páginas.
+                </p>
+                <a th:href="@{/libros}" class="inline-flex items-center font-medium text-blue-700 hover:underline">
+                    Ir al listado
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="p-6 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition">
+                <div class="w-10 h-10 mb-4 flex items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 font-bold text-lg">
+                    ✍️
+                </div>
+                <h3 class="mb-2 text-xl font-bold tracking-tight text-gray-900">Registro de Ejemplares</h3>
+                <p class="mb-4 font-normal text-gray-600">
+                    Ingresa nuevos libros directamente en la base de datos mediante un formulario validado y sencillo.
+                </p>
+                <a th:href="@{/libros/formulario}" class="inline-flex items-center font-medium text-blue-700 hover:underline">
+                    Abrir formulario
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="p-6 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition">
+                <div class="w-10 h-10 mb-4 flex items-center justify-center rounded-lg bg-purple-100 text-purple-700 font-bold text-lg">
+                    🗂️
+                </div>
+                <h3 class="mb-2 text-xl font-bold tracking-tight text-gray-900">Autores y Usuarios</h3>
+                <p class="mb-4 font-normal text-gray-600">
+                    Estructura escalable preparada para gestionar autores, préstamos y cuentas de lectores.
+                </p>
+                <span class="inline-flex items-center text-sm font-medium text-gray-400">
+                        Módulo en expansión
+                    </span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Pie de página -->
+<footer class="bg-white border-t border-gray-200 mt-auto">
+    <div class="max-w-screen-xl mx-auto p-4 md:py-6 flex flex-col sm:flex-row items-center justify-between text-sm text-gray-500">
+        <span>© 2026 <strong>Librería PUCE</strong> — Proyecto de Desarrollo de Software</span>
+        <span class="mt-2 sm:mt-0">Spring Boot • Thymeleaf • PostgreSQL</span>
+    </div>
+</footer>
+
+</body>
+</html>

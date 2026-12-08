@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Libros</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+<div th:replace="~{fragments/nav :: navbar}"></div>
+
+<div class="max-w-6xl mx-auto mt-6 relative overflow-x-auto bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+
+    <form th:action="@{/libros}" method="get" class="mb-4">
+        <div class="flex gap-2">
+            <input type="text" name="inputLibro" th:value="${param.inputLibro}" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full max-w-xs p-2.5" placeholder="Buscar libros">
+            <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded-lg text-sm" type="submit">Buscar</button>
+        </div>
+    </form>
+
+    <table class="w-full text-sm text-left text-gray-700">
+        <thead class="text-xs text-gray-700 uppercase bg-gray-100 border-b">
+        <tr>
+            <th scope="col" class="px-6 py-3 font-medium">Título</th>
+            <th scope="col" class="px-6 py-3 font-medium">Autor</th>
+            <th scope="col" class="px-6 py-3 font-medium">Editorial</th>
+            <th scope="col" class="px-6 py-3 font-medium">Género</th>
+            <th scope="col" class="px-6 py-3 font-medium">Año</th>
+            <th scope="col" class="px-6 py-3 font-medium">ISBN</th>
+            <th scope="col" class="px-6 py-3 font-medium">Páginas</th>
+            <th scope="col" class="px-6 py-3 font-medium">Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="libro : ${libros}" class="bg-white border-b hover:bg-gray-50">
+            <td th:text="${libro.titulo}" class="px-6 py-4 font-medium text-gray-900"></td>
+            <td th:text="${libro.autor}" class="px-6 py-4"></td>
+            <td th:text="${libro.editorial}" class="px-6 py-4"></td>
+            <td th:text="${libro.genero}" class="px-6 py-4"></td>
+            <td th:text="${libro.anio_publicacion}" class="px-6 py-4"></td>
+            <td th:text="${libro.isbn}" class="px-6 py-4"></td>
+            <td th:text="${libro.numero_paginas}" class="px-6 py-4"></td>
+            <td class="px-6 py-4 flex gap-2">
+                <a th:href="@{/libros/editar/{id}(id=${libro.id})}"
+                   class="bg-yellow-500 hover:bg-yellow-600 text-white font-medium px-3 py-1.5 rounded-lg text-xs">
+                    Actualizar
+                </a>
+                <a th:href="@{/libros/eliminar/{id}(id=${libro.id})}"
+                   onclick="return confirm('¿Estás seguro de que deseas eliminar este libro?');"
+                   class="bg-red-600 hover:bg-red-700 text-white font-medium px-3 py-1.5 rounded-lg text-xs">
+                    Eliminar
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="mt-4">
+        <a th:href="@{/libros/formulario}" class="bg-green-600 hover:bg-green-700 text-white font-medium px-4 py-2 rounded-lg text-sm inline-block">Nuevo Libro</a>
+    </div>
+
+</div>
+
+</body>
+</html>
